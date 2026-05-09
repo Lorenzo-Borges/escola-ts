@@ -1,0 +1,109 @@
+<section class="min-h-[calc(100vh-5rem)] bg-zinc-100 p-8">
+    <div class="mx-auto max-w-6xl">
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h3 class="text-3xl font-bold text-zinc-950">Alunos</h3>
+                <p class="mt-1 text-sm text-zinc-500">
+                    Gerencie os alunos cadastrados no ClassHub.
+                </p>
+            </div>
+
+            <button type="button"
+                routerLink="/alunos/cadastrar"
+                class="rounded-lg alunor-pointer bg-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800">
+                Novo aluno
+            </button>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-zinc-200 bg-zinc-950">
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            Nome
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            Sobrenome
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            Data de Nascimento
+                        </th>
+
+                        <th class="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            CPF
+                        </th>
+
+                        <th class="px-6 py-4 text-right text-xs font-bold uppercase tracking-wider text-zinc-300">
+                            Ações
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-zinc-100">
+                    @for (aluno of alunos(); track aluno) {
+                    <tr class="transition hover:bg-zinc-50">
+                        <td class="px-6 py-4 text-sm font-semibold text-zinc-900">
+                            #{{ aluno }}
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <div>
+                                <p class="text-sm font-semibold text-zinc-900">
+                                    {{ aluno }}
+                                </p>
+                                <p class="text-xs text-zinc-500">
+                                    aluno cadastrado no sistema
+                                </p>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <span
+                                class="inline-flex items-center rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-bold uppercase text-zinc-700 ring-1 ring-zinc-200">
+                                {{ aluno }}
+                            </span>
+                        </td>
+
+                        <td class="px-6 py-4">
+                            <div class="flex justify-end gap-2">
+                             <!--  <button type="button"
+                                routerLink="/alunos/editar/{{aluno.id}}"
+                                    class="rounded-lg alunor-pointer border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-white">
+                                    Editar
+                                </button>
+
+                              <button type="button"
+                                (click)="apagar(aluno.id)"
+                                    class="rounded-lg alunor-pointer border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:border-red-700 hover:bg-red-700 hover:text-white">
+                                    Apagar
+                                </button> -->
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="4" class="px-6 py-14 text-center">
+                            <div class="mx-auto max-w-md">
+                                <div
+                                    class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-950 text-lg font-bold text-white">
+                                    CH
+                                </div>
+
+                                <p class="text-base font-semibold text-zinc-900">
+                                    Nenhum aluno cadastrado
+                                </p>
+
+                                <p class="mt-1 text-sm text-zinc-500">
+                                    Clique em “Novo aluno” para cadastrar o primeiro aluno.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
